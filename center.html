@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 校园技能互助集市</title>
+    <!-- 引入Bootstrap（保持风格统一） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义样式（相对路径，保障服务器一致性） -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- 字体图标（和其他页面一致） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* 个人中心专属样式（补充到style.css也可，这里直接内嵌方便调试） */
+        .user-card {
+            background: linear-gradient(120deg, #e8f4f8 0%, #f0f8fb 100%);
+            border: none;
+        }
+        .tab-card {
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        .tab-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .order-status {
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-canceled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（和首页/技能集市页完全一致，保证风格统一） -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="index.html">
+                <i class="bi bi-handshake-angle"></i> 校园技能互助集市
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">技能集市</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">互助案例</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="center.html">个人中心</a>
+                    </li>
+                </ul>
+                <a href="#" class="btn btn-primary ms-3">发布技能</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 个人中心核心内容区 -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <!-- 第一行：用户信息卡片 -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card user-card rounded shadow-sm p-4">
+                        <div class="row align-items-center">
+                            <!-- 用户头像 -->
+                            <div class="col-md-2 text-center mb-3 mb-md-0">
+                                <img src="images/touxiang.png" alt="用户头像" class="rounded-circle" width="100" height="100">
+                            </div>
+                            <!-- 用户基本信息 -->
+                            <div class="col-md-7 mb-3 mb-md-0">
+                                <h4 class="fw-bold mb-1">设计学院小组-周李万徐</h4>
+                                <p class="text-muted mb-2">
+                                    <i class="bi bi-envelope-fill me-1"></i> yang@campus.com 
+                                    <span class="mx-2">|</span> 
+                                    <i class="bi bi-telephone-fill me-1"></i> 138****1234
+                                </p>
+                                <p class="text-muted small">
+                                    入学年份：2023 | 擅长领域：PPT美化、海报设计 | 互助次数：12次
+                                </p>
+                          </div>
+                            <!-- 操作按钮 -->
+                            <div class="col-md-3 text-md-end">
+                                <a href="#" class="btn btn-outline-primary btn-sm me-2">编辑资料</a>
+                                <a href="#" class="btn btn-outline-secondary btn-sm">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二行：功能标签页 + 内容区 -->
+            <div class="row">
+                <!-- 左侧标签栏（响应式：大屏靠左，小屏置顶） -->
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <div class="card tab-card sticky-top" style="top: 20px;">
+                        <div class="card-body p-0">
+                            <ul class="nav flex-column nav-pills" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active w-100 text-start py-3" id="pills-publish-tab" data-bs-toggle="pill" data-bs-target="#pills-publish" type="button" role="tab">
+                                        <i class="bi bi-cloud-upload me-2"></i> 我的发布
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link w-100 text-start py-3" id="pills-order-tab" data-bs-toggle="pill" data-bs-target="#pills-order" type="button" role="tab">
+                                        <i class="bi bi-list-check me-2"></i> 我的预约
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link w-100 text-start py-3" id="pills-collect-tab" data-bs-toggle="pill" data-bs-target="#pills-collect" type="button" role="tab">
+                                        <i class="bi bi-star-fill me-2"></i> 我的收藏
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link w-100 text-start py-3" id="pills-message-tab" data-bs-toggle="pill" data-bs-target="#pills-message" type="button" role="tab">
+                                        <i class="bi bi-bell-fill me-2"></i> 消息通知
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link w-100 text-start py-3" id="pills-setting-tab" data-bs-toggle="pill" data-bs-target="#pills-setting" type="button" role="tab">
+                                        <i class="bi bi-gear-fill me-2"></i> 账号设置
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧内容区 -->
+                <div class="col-lg-9">
+                    <div class="tab-content" id="pills-tabContent">
+                        <!-- 1. 我的发布 Tab -->
+                        <div class="tab-pane fade show active" id="pills-publish" role="tabpanel">
+                            <div class="card tab-card mb-4">
+                                <div class="card-header bg-white border-bottom">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0 fw-bold">我的技能发布</h5>
+                                        <a href="#" class="btn btn-sm btn-primary">新增发布</a>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>技能名称</th>
+                                                    <th>发布时间</th>
+                                                    <th>浏览量</th>
+                                                    <th>状态</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>PPT美化 · 答辩/作业通用</td>
+                                                    <td>2025-12-20</td>
+                                                    <td>128</td>
+                                                    <td><span class="order-status status-completed">已上架</span></td>
+                                                    <td>
+                                                        <a href="#" class="text-primary me-2"><i class="bi bi-pencil"></i> 编辑</a>
+                                                        <a href="#" class="text-danger"><i class="bi bi-trash"></i> 删除</a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>海报设计 · 校园活动专用</td>
+                                                    <td>2025-12-15</td>
+                                                    <td>86</td>
+                                                    <td><span class="order-status status-completed">已上架</span></td>
+                                                    <td>
+                                                        <a href="#" class="text-primary me-2"><i class="bi bi-pencil"></i> 编辑</a>
+                                                        <a href="#" class="text-danger"><i class="bi bi-trash"></i> 删除</a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>视频剪辑 · 短视频制作</td>
+                                                    <td>2025-12-10</td>
+                                                    <td>54</td>
+                                                    <td><span class="order-status status-canceled">已下架</span></td>
+                                                    <td>
+                                                        <a href="#" class="text-primary me-2"><i class="bi bi-pencil"></i> 编辑</a>
+                                                        <a href="#" class="text-danger"><i class="bi bi-trash"></i> 删除</a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 我的预约 Tab -->
+                        <div class="tab-pane fade" id="pills-order" role="tabpanel">
+                            <div class="card tab-card mb-4">
+                                <div class="card-header bg-white border-bottom">
+                                    <h5 class="mb-0 fw-bold">我的互助预约</h5>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div class="table-responsive">
+                                        <table class="table table-hover mb-0">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>预约技能</th>
+                                                    <th>服务者</th>
+                                                    <th>预约时间</th>
+                                                    <th>状态</th>
+                                                    <th>操作</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>高数上册 · 课后题答疑</td>
+                                                    <td>数学院-小张</td>
+                                                    <td>2025-12-25 19:00</td>
+                                                    <td><span class="order-status status-completed">已完成</span></td>
+                                                    <td>
+                                                        <a href="#" class="text-primary"><i class="bi bi-eye"></i> 查看详情</a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>英语四六级 · 阅读技巧</td>
+                                                    <td>外语学院-小王</td>
+                                                    <td>2025-12-28 15:00</td>
+                                                    <td><span class="order-status status-pending">待确认</span></td>
+                                                    <td>
+                                                        <a href="#" class="text-primary me-2"><i class="bi bi-eye"></i> 查看详情</a>
+                                                        <a href="#" class="text-danger"><i class="bi bi-x-circle"></i> 取消预约</a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. 我的收藏 Tab -->
+                        <div class="tab-pane fade" id="pills-collect" role="tabpanel">
+                            <div class="card tab-card mb-4">
+                                <div class="card-header bg-white border-bottom">
+                                    <h5 class="mb-0 fw-bold">我的技能收藏</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <!-- 收藏卡片1 -->
+                                        <div class="col-md-6 col-sm-12">
+                                            <div class="d-flex border rounded p-3">
+                                                <img src="images/skill1.jpg" alt="技能图片" class="rounded" width="80" height="80">
+                                                <div class="ms-3 flex-grow-1">
+                                                    <h6 class="fw-bold mb-1">Python基础 · 入门教学</h6>
+                                                    <p class="text-muted small mb-2">发布者：计科院-小李</p>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <span class="text-muted small">收藏时间：2025-12-18</span>
+                                                        <a href="#" class="text-danger small"><i class="bi bi-star"></i> 取消收藏</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- 收藏卡片2 -->
+                                        <div class="col-md-6 col-sm-12">
+                                            <div class="d-flex border rounded p-3">
+                                                <img src="images/skill1.jpg" alt="技能图片" class="rounded" width="80" height="80">
+                                                <div class="ms-3 flex-grow-1">
+                                                    <h6 class="fw-bold mb-1">论文格式 · 排版优化</h6>
+                                                    <p class="text-muted small mb-2">发布者：文学院-小陈</p>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <span class="text-muted small">收藏时间：2025-12-12</span>
+                                                        <a href="#" class="text-danger small"><i class="bi bi-star"></i> 取消收藏</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. 消息通知 Tab -->
+                        <div class="tab-pane fade" id="pills-message" role="tabpanel">
+                            <div class="card tab-card mb-4">
+                                <div class="card-header bg-white border-bottom">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0 fw-bold">消息通知</h5>
+                                        <button class="btn btn-sm btn-outline-secondary">清空已读</button>
+                                    </div>
+                                </div>
+                                <div class="card-body p-0">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item border-bottom">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">预约确认通知</h6>
+                                                    <p class="text-muted small mb-0">数学院-小张已确认你的高数答疑预约，时间为2025-12-25 19:00</p>
+                                                    <span class="text-muted small">2025-12-24 10:30</span>
+                                                </div>
+                                                <span class="badge bg-primary rounded-pill">未读</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item border-bottom">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">技能被收藏通知</h6>
+                                                    <p class="text-muted small mb-0">你的「PPT美化」技能被用户“经管院-小周”收藏</p>
+                                                    <span class="text-muted small">2025-12-22 16:45</span>
+                                                </div>
+                                                <span class="badge bg-secondary rounded-pill">已读</span>
+                                            </div>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">系统通知</h6>
+                                                    <p class="text-muted small mb-0">你的技能发布内容已通过审核，现已上架展示</p>
+                                                    <span class="text-muted small">2025-12-20 09:15</span>
+                                                </div>
+                                                <span class="badge bg-secondary rounded-pill">已读</span>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. 账号设置 Tab -->
+                        <div class="tab-pane fade" id="pills-setting" role="tabpanel">
+                            <div class="card tab-card mb-4">
+                                <div class="card-header bg-white border-bottom">
+                                    <h5 class="mb-0 fw-bold">账号设置</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form>
+                                        <!-- 基础信息设置 -->
+                                        <div class="mb-4">
+                                            <h6 class="fw-bold mb-3">基础信息</h6>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label class="form-label small">昵称</label>
+                                                    <input type="text" class="form-control" value="设计学院-小杨">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small">所属学院</label>
+                                                    <select class="form-select">
+                                                        <option selected>设计学院</option>
+                                                        <option>数学院</option>
+                                                        <option>计科院</option>
+                                                        <option>文学院</option>
+                                                        <option>经管院</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small">联系邮箱</label>
+                                                    <input type="email" class="form-control" value="yang@campus.com">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label class="form-label small">联系电话</label>
+                                                    <input type="tel" class="form-control" value="138****1234">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 密码修改 -->
+                                        <div class="mb-4">
+                                            <h6 class="fw-bold mb-3">密码修改</h6>
+                                            <div class="row g-3">
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">原密码</label>
+                                                    <input type="password" class="form-control">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">新密码</label>
+                                                    <input type="password" class="form-control">
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label class="form-label small">确认新密码</label>
+                                                    <input type="password" class="form-control">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 隐私设置 -->
+                                        <div class="mb-4">
+                                            <h6 class="fw-bold mb-3">隐私设置</h6>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" checked id="privacy1">
+                                                <label class="form-check-label small" for="privacy1">
+                                                    允许其他用户查看我的联系邮箱
+                                                </label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" checked id="privacy2">
+                                                <label class="form-check-label small" for="privacy2">
+                                                    接收技能互助相关的消息通知
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <!-- 保存按钮 -->
+                                        <button type="button" class="btn btn-primary">保存设置</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（和其他页面保持一致） -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p>© 2025 校园技能互助集市 - 大学生C1赛道作品</p>
+            <p>所有内容同步适配异地服务器，保证访问一致</p>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap脚本（交互核心） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义脚本（复用main.js，补充个人中心交互） -->
+    <script src="js/main.js"></script>
+    <script>
+        // 个人中心专属交互：标签页切换动画优化
+        const tabButtons = document.querySelectorAll('#pills-tab .nav-link');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除所有按钮的active状态
+                tabButtons.forEach(b => b.classList.remove('active'));
+                // 给当前点击的按钮添加active状态
+                this.classList.add('active');
+            });
+        });
+
+        // 保存设置按钮提示
+        const saveBtn = document.querySelector('.btn-primary[type="button"]');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', function() {
+                alert('设置保存成功！所有修改将同步至服务器');
+            });
+        }
+    </script>
+</body>
+</html>

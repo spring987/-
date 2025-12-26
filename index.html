@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园技能互助集市 - 首页</title>
+    <!-- 引入Bootstrap（响应式核心，DW可识别） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义样式（相对路径） -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- 字体图标（增强交互） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <!-- 导航栏（固定顶部+响应式汉堡菜单） -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="index.html">
+                <i class="bi bi-handshake-angle"></i> 校园技能互助集市
+            </a>
+            <!-- 手机端汉堡菜单按钮 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- 导航链接（响应式折叠） -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">技能集市</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">互助案例</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="center.html">个人中心</a>
+                    </li>
+                </ul>
+                <!-- 快速发布按钮 -->
+                <a href="#" class="btn btn-primary ms-3">发布技能</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 轮播图（首页核心视觉） -->
+    <div id="bannerCarousel" class="carousel slide mt-5 pt-5" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2"></button>
+			<button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="3"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="images/banner2.png" class="d-block w-100" alt="热门技能：PPT美化">
+                <div class="carousel-caption d-none d-md-block text-dark">
+                    <h5>PPT美化 · 免费互助</h5>
+                    <p>30+学长学姐在线帮你优化答辩PPT</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="images/banner3.png" class="d-block w-100" alt="高数答疑 · 校园互助">
+                <div class="carousel-caption d-none d-md-block text-dark">
+                    <h5>高数答疑 · 轻松过关</h5>
+                    <p>数学系学霸一对一讲解重难点</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="images/banner1.png" class="d-block w-100" alt="技能发布 · 分享所长">
+                <div class="carousel-caption d-none d-md-block text-dark">
+                    <h5>发布技能 · 帮助同学</h5>
+                    <p>你的小技能，可能是别人的大需求</p>
+                </div>
+				<div class="carousel-item active">
+                <img src="images/banner4.png" class="d-block w-100" alt="读书分享：各有所得">
+                <div class="carousel-caption d-none d-md-block text-dark">
+                    <h5>讲经论道 · 心得分享</h5>
+                    <p>说说最近读到了什么好书吧</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+
+    <!-- 技能分类区（响应式栅格） -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold text-primary">热门技能分类</h2>
+            <div class="row g-4">
+                <!-- 分类卡片1：学习辅导 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="skill-card rounded shadow-sm p-4 h-100 transition-all">
+                        <i class="bi bi-book text-primary fs-1 mb-3"></i>
+                        <h3 class="h5">学习辅导</h3>
+                        <p class="text-muted">高数答疑、英语四六级、论文指导</p>
+                        <a href="market.html?type=study" class="text-primary text-decoration-none">
+                            查看更多 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 分类卡片2：设计创作 -->
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="skill-card rounded shadow-sm p-4 h-100 transition-all">
+                        <i class="bi bi-palette text-primary fs-1 mb-3"></i>
+                        <h3 class="h5">设计创作</h3>
+                        <p class="text-muted">PPT美化、海报设计、视频剪辑</p>
+                        <a href="market.html?type=design" class="text-primary text-decoration-none">
+                            查看更多 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- 分类卡片3：生活技巧 -->
+                <div class="col-lg-4 col-md-6 col-sm-12 mx-auto">
+                    <div class="skill-card rounded shadow-sm p-4 h-100 transition-all">
+                        <i class="bi bi-house-heart text-primary fs-1 mb-3"></i>
+                        <h3 class="h5">生活技巧</h3>
+                        <p class="text-muted">穿搭建议、美食教程、收纳整理</p>
+                        <a href="market.html?type=life" class="text-primary text-decoration-none">
+                            查看更多 <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p>© 2025 校园技能互助集市 - 大学生平台</p>
+           
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap脚本（交互核心） -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="js/main.js"></script>
+</body>
+</html>

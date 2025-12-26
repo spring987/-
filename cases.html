@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互助案例 - 校园技能互助集市</title>
+    <!-- 引入Bootstrap（保持风格统一） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义样式（相对路径） -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- 字体图标 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* 互助案例专属样式 */
+        .case-banner {
+            background: linear-gradient(135deg, #f5fafe 0%, #eaf6fa 100%);
+            border-radius: 12px;
+        }
+        .case-card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+        .case-tag {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background-color: #e8f4f8;
+            color: #2c7a7b;
+        }
+        .star-rating {
+            color: #ffc107;
+        }
+        .case-detail-collapse {
+            max-height: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+        .case-detail-collapse.expanded {
+            max-height: none;
+        }
+        .case-detail-collapse::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(to top, white, transparent);
+        }
+        .case-detail-collapse.expanded::after {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（和其他页面完全一致，互助案例设为active） -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="index.html">
+                <i class="bi bi-handshake-angle"></i> 校园技能互助集市
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">技能集市</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cases.html">互助案例</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="center.html">个人中心</a>
+                    </li>
+                </ul>
+                <a href="#" class="btn btn-primary ms-3">发布技能</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 互助案例核心内容区 -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <!-- 标题区 -->
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">校园技能互助成功案例</h2>
+                <p class="text-muted">每一次互助，都是知识与温暖的传递</p>
+            </div>
+
+            <!-- 热门案例轮播 -->
+            <div class="case-banner p-4 mb-5 shadow-sm">
+                <h5 class="fw-bold mb-3">热门互助案例</h5>
+                <div id="caseCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#caseCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                        <button type="button" data-bs-target="#caseCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#caseCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <!-- 轮播项1 -->
+                        <div class="carousel-item active">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="images/anli1.png" class="d-block w-100 rounded shadow-sm" alt="PPT美化互助案例">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 class="fw-bold">PPT美化 · 答辩逆袭</h4>
+                                    <span class="case-tag mb-2 d-inline-block">设计创作</span>
+                                    <p class="mt-3">
+                                        经管院小李因答辩PPT排版混乱焦虑不已，发布求助后，设计学院小杨主动帮忙优化——调整配色逻辑、重构内容排版、添加简洁动画，最终小李的答辩PPT获得评委一致好评，顺利拿到优秀答辩奖。
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="star-rating me-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                                        <span class="text-muted small">小李对小杨的评价：超用心！救了我的答辩</span>
+                                    </div>
+                                    <a href="#case-list" class="btn btn-outline-primary btn-sm mt-3">查看更多同类案例</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 轮播项2 -->
+                        <div class="carousel-item">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="images/anli2.png" class="d-block w-100 rounded shadow-sm" alt="高数答疑互助案例">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 class="fw-bold">高数答疑 · 期末过关</h4>
+                                    <span class="case-tag mb-2 d-inline-block">学习辅导</span>
+                                    <p class="mt-3">
+                                        文学院小张高数期末濒临挂科，数学院小王利用课余时间，连续1周每天1小时在线答疑——拆解错题思路、梳理公式体系、总结答题模板，最终小张高数考了78分，成功过关，还掌握了高效的高数学习方法。
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="star-rating me-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                                        <span class="text-muted small">小张对小王的评价：耐心又专业，太感谢了！</span>
+                                    </div>
+                                    <a href="#case-list" class="btn btn-outline-primary btn-sm mt-3">查看更多同类案例</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 轮播项3 -->
+                        <div class="carousel-item">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6 mb-4 mb-lg-0">
+                                    <img src="images/anli3.png" class="d-block w-100 rounded shadow-sm" alt="视频剪辑互助案例">
+                                </div>
+                                <div class="col-lg-6">
+                                    <h4 class="fw-bold">视频剪辑 · 活动宣传</h4>
+                                    <span class="case-tag mb-2 d-inline-block">设计创作</span>
+                                    <p class="mt-3">
+                                        学生会需要制作校园文化节宣传视频，但缺乏剪辑经验，计科院小郑主动承接——筛选素材、剪辑画面、添加字幕和背景音乐，最终视频在校园公众号发布后，阅读量突破5000，大幅提升了活动参与度。
+                                    </p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="star-rating me-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
+                                        <span class="text-muted small">学生会对小郑的评价：效率高，效果超出预期</span>
+                                    </div>
+                                    <a href="#case-list" class="btn btn-outline-primary btn-sm mt-3">查看更多同类案例</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#caseCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#caseCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 案例筛选+列表区 -->
+            <div id="case-list" class="mt-5">
+                <!-- 筛选栏 -->
+                <div class="bg-white rounded shadow-sm p-3 mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <select class="form-select" id="caseTypeFilter">
+                                <option value="all">全部案例类型</option>
+                                <option value="study">学习辅导</option>
+                                <option value="design">设计创作</option>
+                                <option value="life">生活技巧</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <select class="form-select" id="caseTimeFilter">
+                                <option value="latest">最新发布</option>
+                                <option value="hot">热度优先</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="caseSearch" placeholder="搜索案例关键词">
+                                <button class="btn btn-primary" type="button" id="caseSearchBtn"><i class="bi bi-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 案例列表（响应式栅格） -->
+                <div class="row g-4">
+                    <!-- 案例卡片1 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="study">
+                        <div class="case-card">
+                            <img src="images/case-study1.jpg" class="w-100" alt="英语四六级互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">英语四六级 · 阅读提分</h5>
+                                <span class="case-tag mb-2 d-inline-block">学习辅导</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        外语学院小何分享四六级阅读“定位法”，帮助数学院小孙梳理阅读解题逻辑，原本阅读正确率不足50%的小孙，最终四六级阅读满分，总分480分顺利通过。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×5</span>
+                                    <span class="text-muted small">2025-12-20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 案例卡片2 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="design">
+                        <div class="case-card">
+                            <img src="images/case-design1.jpg" class="w-100" alt="海报设计互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">海报设计 · 社团招新</h5>
+                                <span class="case-tag mb-2 d-inline-block">设计创作</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        摄影社团招新海报无人问津，美院小吴帮忙重新设计——用校园风景作背景、突出社团特色、添加趣味文案，最终招新现场报名人数翻倍，成为全校招新最火的社团之一。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×5</span>
+                                    <span class="text-muted small">2025-12-18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 案例卡片3 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="life">
+                        <div class="case-card">
+                            <img src="images/case-life1.jpg" class="w-100" alt="收纳整理互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">收纳整理 · 宿舍改造</h5>
+                                <span class="case-tag mb-2 d-inline-block">生活技巧</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        大一新生小周的宿舍杂乱无章，生活学院小郑上门帮忙收纳——规划储物区域、教分类整理方法、推荐平价收纳好物，改造后的宿舍整洁又温馨，还登上了校园公众号的“最美宿舍”栏目。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×4</span>
+                                    <span class="text-muted small">2025-12-15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 案例卡片4 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="study">
+                        <div class="case-card">
+                            <img src="images/case-study2.jpg" class="w-100" alt="论文指导互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">论文指导 · 格式优化</h5>
+                                <span class="case-tag mb-2 d-inline-block">学习辅导</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        文学院小方的毕业论文格式反复被导师打回，中文系学姐小吕帮忙梳理学校格式要求——调整字体行距、规范引用标注、整理参考文献，最终论文格式一次性通过审核，进入答辩环节。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×5</span>
+                                    <span class="text-muted small">2025-12-12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 案例卡片5 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="design">
+                        <div class="case-card">
+                            <img src="images/case-design2.jpg" class="w-100" alt="Logo设计互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">Logo设计 · 创业项目</h5>
+                                <span class="case-tag mb-2 d-inline-block">设计创作</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        创业团队需要设计项目Logo但预算不足，设计学院小冯免费帮忙——结合项目核心理念，设计出简约易记的Logo，该Logo还在校园创业大赛中获得“最佳视觉设计”奖。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×5</span>
+                                    <span class="text-muted small">2025-12-10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 案例卡片6 -->
+                    <div class="col-lg-4 col-md-6 case-item" data-type="life">
+                        <div class="case-card">
+                            <img src="images/case-life2.jpg" class="w-100" alt="美食教程互助案例">
+                            <div class="p-4">
+                                <h5 class="fw-bold h6">美食教程 · 宿舍小灶</h5>
+                                <span class="case-tag mb-2 d-inline-block">生活技巧</span>
+                                <div class="case-detail-collapse">
+                                    <p class="text-muted small mt-2">
+                                        宿舍同学想吃健康餐却不会做，食科院小韩分享宿舍可做的低脂餐教程——利用小功率电器，教做鸡胸肉沙拉、紫薯粥等，让宿舍全员实现“健康饮食自由”。
+                                    </p>
+                                </div>
+                                <button class="btn btn-link text-primary p-0 mt-2 read-more">查看全文</button>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="star-rating small"><i class="bi bi-star-fill"></i>×4</span>
+                                    <span class="text-muted small">2025-12-08</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 加载更多按钮 -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary" id="loadMoreCases">加载更多案例</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（和其他页面保持一致） -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p>© 2025 校园技能互助集市 - 大学生C1赛道作品</p>
+            <p>所有内容同步适配异地服务器，保证访问一致</p>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 案例详情展开/收起交互
+        const readMoreBtns = document.querySelectorAll('.read-more');
+        readMoreBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const detailDiv = this.previousElementSibling;
+                detailDiv.classList.toggle('expanded');
+                this.textContent = detailDiv.classList.contains('expanded') ? '收起全文' : '查看全文';
+            });
+        });
+
+        // 案例筛选功能
+        const typeFilter = document.getElementById('caseTypeFilter');
+        const searchInput = document.getElementById('caseSearch');
+        const searchBtn = document.getElementById('caseSearchBtn');
+        const caseItems = document.querySelectorAll('.case-item');
+
+        // 类型筛选
+        typeFilter.addEventListener('change', filterCases);
+        // 搜索筛选
+        searchBtn.addEventListener('click', filterCases);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') filterCases();
+        });
+
+        function filterCases() {
+            const selectedType = typeFilter.value;
+            const searchKeyword = searchInput.value.toLowerCase().trim();
+
+            caseItems.forEach(item => {
+                const itemType = item.dataset.type;
+                const itemTitle = item.querySelector('h5').textContent.toLowerCase();
+                const itemDesc = item.querySelector('.case-detail-collapse p').textContent.toLowerCase();
+
+                // 类型匹配 + 关键词匹配
+                const typeMatch = selectedType === 'all' || itemType === selectedType;
+                const keywordMatch = searchKeyword === '' || itemTitle.includes(searchKeyword) || itemDesc.includes(searchKeyword);
+
+                item.style.display = (typeMatch && keywordMatch) ? 'block' : 'none';
+            });
+        }
+
+        // 加载更多按钮交互
+        const loadMoreBtn = document.getElementById('loadMoreCases');
+        loadMoreBtn.addEventListener('click', function() {
+            this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>加载中...';
+            // 模拟加载延迟
+            setTimeout(() => {
+                this.textContent = '已加载全部案例';
+                this.disabled = true;
+                this.classList.add('btn-secondary');
+                this.classList.remove('btn-primary');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

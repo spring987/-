@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布技能 - 校园技能互助集市</title>
+    <!-- 引入Bootstrap（保持风格统一） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自定义样式（相对路径） -->
+    <link href="css/style.css" rel="stylesheet">
+    <!-- 字体图标 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        /* 发布技能专属样式 */
+        .publish-card {
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .form-label-custom {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        .form-control:focus {
+            border-color: #89cff0;
+            box-shadow: 0 0 0 0.2rem rgba(137, 207, 240, 0.25);
+        }
+        .error-tip {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .success-alert {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（和其他页面完全一致） -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-primary fw-bold" href="index.html">
+                <i class="bi bi-handshake-angle"></i> 校园技能互助集市
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="market.html">技能集市</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cases.html">互助案例</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="center.html">个人中心</a>
+                    </li>
+                </ul>
+                <a href="publish.html" class="btn btn-primary ms-3 active">发布技能</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 发布成功提示弹窗（默认隐藏） -->
+    <div class="alert alert-success success-alert shadow-sm" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> 技能发布成功！审核通过后将在集市展示
+    </div>
+
+    <!-- 发布技能核心表单区 -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <!-- 页面标题 -->
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary">发布我的技能</h2>
+                <p class="text-muted">分享你的擅长技能，帮助更多同学</p>
+            </div>
+
+            <!-- 发布表单卡片 -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="publish-card p-4 p-md-5">
+                        <form id="publishSkillForm">
+                            <!-- 第一步：基础信息 -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-info-circle me-2"></i> 基础信息</h5>
+                                <div class="row g-3">
+                                    <!-- 技能类型 -->
+                                    <div class="col-md-6">
+                                        <label for="skillType" class="form-label-custom">技能分类 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="skillType" required>
+                                            <option value="">请选择技能分类</option>
+                                            <option value="study">学习辅导（高数/英语/论文等）</option>
+                                            <option value="design">设计创作（PPT/海报/剪辑等）</option>
+                                            <option value="life">生活技巧（收纳/美食/穿搭等）</option>
+                                            <option value="other">其他技能</option>
+                                        </select>
+                                        <div class="error-tip" id="skillTypeTip">请选择技能分类</div>
+                                    </div>
+                                    <!-- 技能名称 -->
+                                    <div class="col-md-6">
+                                        <label for="skillName" class="form-label-custom">技能名称 <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="skillName" placeholder="例如：PPT美化 · 答辩作业通用" maxlength="50">
+                                        <div class="error-tip" id="skillNameTip">技能名称不能为空（最多50字）</div>
+                                    </div>
+                                    <!-- 互助方式 -->
+                                    <div class="col-md-6">
+                                        <label for="helpWay" class="form-label-custom">互助方式 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="helpWay" required>
+                                            <option value="">请选择互助方式</option>
+                                            <option value="online">线上（微信/腾讯会议）</option>
+                                            <option value="offline">线下（图书馆/教学楼）</option>
+                                            <option value="both">线上+线下</option>
+                                        </select>
+                                        <div class="error-tip" id="helpWayTip">请选择互助方式</div>
+                                    </div>
+                                    <!-- 单次时长 -->
+                                    <div class="col-md-6">
+                                        <label for="skillTime" class="form-label-custom">单次互助时长 <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="skillTime" required>
+                                            <option value="">请选择时长</option>
+                                            <option value="30min">30分钟</option>
+                                            <option value="1h">1小时</option>
+                                            <option value="2h">2小时</option>
+                                            <option value="custom">自定义</option>
+                                        </select>
+                                        <div class="error-tip" id="skillTimeTip">请选择单次互助时长</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第二步：技能详情 -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-pencil-square me-2"></i> 技能详情</h5>
+                                <!-- 技能描述 -->
+                                <div class="mb-3">
+                                    <label for="skillDesc" class="form-label-custom">技能描述 <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="skillDesc" rows="4" placeholder="请详细描述你的技能：擅长的具体内容、能解决的问题、过往经验等（例如：擅长PPT排版/配色优化，曾帮助10+同学完成答辩PPT，可指导动画制作）" maxlength="500"></textarea>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="error-tip" id="skillDescTip">技能描述不能为空（最多500字）</div>
+                                        <span class="text-muted small" id="descCount">0/500</span>
+                                    </div>
+                                </div>
+                                <!-- 补充说明 -->
+                                <div class="mb-3">
+                                    <label for="skillNote" class="form-label-custom">补充说明（选填）</label>
+                                    <input type="text" class="form-control" id="skillNote" placeholder="例如：仅限大一/大二同学、每周三/五有空" maxlength="100">
+                                    <span class="text-muted small d-block mt-1">可补充你的时间安排、服务对象等信息</span>
+                                </div>
+                            </div>
+
+                            <!-- 第三步：上传配图（选填） -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-image me-2"></i> 技能配图（选填）</h5>
+                                <div class="border rounded p-3 text-center">
+                                    <label for="skillImage" class="btn btn-outline-primary btn-sm mb-2">
+                                        <i class="bi bi-upload me-1"></i> 选择图片
+                                    </label>
+                                    <input type="file" id="skillImage" class="d-none" accept="image/jpg,image/png,image/jpeg">
+                                    <p class="text-muted small mb-0">支持jpg/png格式，大小不超过5MB（可上传作品案例图）</p>
+                                    <div id="imagePreview" class="mt-3 d-none">
+                                        <img src="" alt="技能配图预览" class="img-thumbnail" style="max-width: 200px;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 提交按钮区域 -->
+                            <div class="text-center mt-5">
+                                <button type="button" class="btn btn-outline-secondary me-3" onclick="window.location.href='index.html'">
+                                    <i class="bi bi-arrow-left me-1"></i> 返回首页
+                                </button>
+                                <button type="submit" class="btn btn-primary px-5">
+                                    <i class="bi bi-cloud-upload me-1"></i> 提交发布
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（和其他页面保持一致） -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p>© 2025 校园技能互助集市 - 大学生C1赛道作品</p>
+            <p>所有内容同步适配异地服务器，保证访问一致</p>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义脚本 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 1. 表单字数统计（技能描述）
+        const skillDesc = document.getElementById('skillDesc');
+        const descCount = document.getElementById('descCount');
+        skillDesc.addEventListener('input', function() {
+            const length = this.value.length;
+            descCount.textContent = `${length}/500`;
+            // 超过字数标红
+            if (length > 500) {
+                descCount.classList.add('text-danger');
+                this.value = this.value.substring(0, 500);
+                descCount.textContent = `500/500`;
+            } else {
+                descCount.classList.remove('text-danger');
+            }
+        });
+
+        // 2. 图片预览功能
+        const skillImage = document.getElementById('skillImage');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = imagePreview.querySelector('img');
+        skillImage.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // 验证文件大小（5MB）
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('图片大小不能超过5MB，请重新选择');
+                    this.value = '';
+                    return;
+                }
+                // 预览图片
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    imagePreview.classList.remove('d-none');
+                }
+                reader.readAsDataURL(file);
+            } else {
+                imagePreview.classList.add('d-none');
+            }
+        });
+
+        // 3. 表单实时验证
+        const form = document.getElementById('publishSkillForm');
+        const requiredFields = [
+            { id: 'skillType', tip: 'skillTypeTip' },
+            { id: 'skillName', tip: 'skillNameTip' },
+            { id: 'helpWay', tip: 'helpWayTip' },
+            { id: 'skillTime', tip: 'skillTimeTip' },
+            { id: 'skillDesc', tip: 'skillDescTip' }
+        ];
+
+        // 输入框失焦验证
+        requiredFields.forEach(item => {
+            const field = document.getElementById(item.id);
+            const tip = document.getElementById(item.tip);
+            field.addEventListener('blur', function() {
+                validateField(field, tip);
+            });
+        });
+
+        // 验证单个字段
+        function validateField(field, tip) {
+            if (!field.value.trim()) {
+                tip.style.display = 'block';
+                return false;
+            } else {
+                tip.style.display = 'none';
+                return true;
+            }
+        }
+
+        // 4. 表单提交验证
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止默认提交
+            let isFormValid = true;
+
+            // 验证所有必填字段
+            requiredFields.forEach(item => {
+                const field = document.getElementById(item.id);
+                const tip = document.getElementById(item.tip);
+                if (!validateField(field, tip)) {
+                    isFormValid = false;
+                }
+            });
+
+            // 表单验证通过
+            if (isFormValid) {
+                // 模拟提交加载
+                const submitBtn = this.querySelector('[type="submit"]');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>提交中...';
+
+                // 模拟接口请求（延迟2秒）
+                setTimeout(() => {
+                    // 重置表单
+                    form.reset();
+                    imagePreview.classList.add('d-none');
+                    descCount.textContent = '0/500';
+                    // 恢复按钮
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bi bi-cloud-upload me-1"></i> 提交发布';
+                    // 显示成功提示
+                    const successAlert = document.querySelector('.success-alert');
+                    successAlert.style.display = 'block';
+                    // 3秒后隐藏提示
+                    setTimeout(() => {
+                        successAlert.style.display = 'none';
+                        // 可选：跳转到个人中心
+                        // window.location.href = 'center.html';
+                    }, 3000);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
